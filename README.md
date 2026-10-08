@@ -301,6 +301,7 @@ cor(x4, y4)
 
 
 
+#Clase Metodos Estadisticos 07/10/26
 
 
 
