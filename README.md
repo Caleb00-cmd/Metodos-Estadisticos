@@ -302,7 +302,116 @@ cor(x4, y4)
 
 
 #Clase Metodos Estadisticos 07/10/26
+Ejercicio de regresion clase
 
+
+
+
+
+
+
+
+
+
+
+
+#Clase Metodos Estadisticos 08/10/26
+Tarea de Regresion
+#ingresar datos
+
+datos <- read.csv("erupciones.csv")
+#Clase Metodos Estadisticos 08/10/26
+
+
+#Ingresar datos
+datos <- read.csv("erupciones.csv")
+
+
+mean(datos$eruptions)
+mean(datos$waiting)
+
+sd(datos$eruptions)
+sd(datos$waiting)
+
+var(datos$eruptions)
+var(datos$waiting)
+
+#Realizar grafico para ver el comportamiento de las variables
+plot(datos$waiting, datos$eruptions,
+     xlab= "Tiempo de espera (min)",
+     ylab= "Duracion de la erupcion (min)",
+     pch= 19, col= "Red")
+
+cor(datos$eruptions, datos$waiting)
+cor.test(datos$eruptions, datos$waiting)
+
+#p-value = < 0.05
+#La correlacion es significativa.
+
+#Crear la regrsion lineal
+#funcion lm
+gylm <- lm(datos$eruptions~datos$waiting)
+summary(gylm)
+#Intercepto a = -1.874016
+#Pendiente b =  0.075628 
+
+#Graficar la linea de tendencia central
+
+plot(datos$waiting, datos$eruptions,
+     xlab= "Tiempo de espera (min)",
+     ylab= "Duracion de la erupcion (min)",
+     pch= 19, col= "Red")
+abline(gylm, lw = 2)
+
+x <- c(80, 40, 45, 53, 61)
+Intercepto = -1.874016
+Pendiente = 0.075628 
+Y_estimada <- Intercepto + (Pendiente*x)
+
+data.frame(
+  1:5,
+  x = x,
+  Y_estimada = Y_estimada)
+
+
+#Ejercicio 2 
+datos2 <- read.csv("datos_control_Rascon.csv")
+View(datos2)
+
+#Realizar grafico de dispersion
+plot(datos2$DAP, datos2$EDAD,
+     xlab= "Diametro a la altura de pecho (DAP)",
+     ylab= "Edad (años)",
+     pch= 19, col= "Red")
+
+cor.test(datos2$DAP, datos2$EDAD)
+#p-value = 3.201e-14
+#La correlacion es significativa.
+#Crear la regresion lineal
+#funcion lm
+gylm <- lm(datos2$DAP~datos2$EDAD)
+summary(gylm)
+#Intercepto a = 10.74671
+#Pendiente b = 0.26013
+
+#Graficar la linea de tendencia central
+
+plot(datos2$DAP, datos2$EDAD,
+     xlab= "Diametro a la altura de pecho (DAP)",
+     ylab= "Edad (años)",
+     pch= 19, col= "Red")
+abline(gylm, lw = 2)
+#Son significativas las regresoras
+
+
+x <- c(12, 20, 26, 34, 45)
+Intercepto = 10.74671
+Pendiente = 0.26013 
+Y_estimada <- Intercepto + (Pendiente*x)
+data.frame(
+  1:5,
+  x = x,
+  Y_estimada = Y_estimada)
 
 
 
