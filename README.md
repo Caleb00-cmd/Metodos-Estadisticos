@@ -412,6 +412,38 @@ data.frame(
   1:5,
   x = x,
   Y_estimada = Y_estimada)
+  
+  
+  
+  
+#Clase Metodos Estadisticos 29/10/2026
+# Analisis de varianza ANOVA
+
+pinos <- read.csv("Datos_Rascon_Anova.csv", header = T)
+
+boxplot(pinos$DAP ~ pinos$Paraje,
+        col = "ligthblue",
+        xlab = "Parajes",
+        ylab = "DAP (cm)",
+        main = "Analisis de varianza")
+
+tapply(pinos$DAP, pinos$Paraje, mean)
+tapply(pinos$DAP, pinos$Paraje, var)
+
+
+#Funcion aov
+
+pin.aov <- aov(pinos$DAP ~ pinos$Paraje)
+summary(pin.aov)
+
+#La funcion de TukeyHSD()me ayuda a encontrar las diferencias
+
+TukeyHSD(pin.aov)
+
+plot(TukeyHSD (pin.aov))
+
+
+
 
 
 
