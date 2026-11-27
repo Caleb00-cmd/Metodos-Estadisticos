@@ -22,81 +22,155 @@
 + 2187299
 + 19/08/26
 
-+ Importar datos
-+ Usar la funcion #read.cvs# para importar datos de excel
-+ Declarar la columna tratamiento como factor y sus 2 niveles
-+ utilice la funcion #as.factor##
 
- Obs <- read.csv("VIVERO.csv", header= TRUE)
- Obs$Tratamiento <- as.factor (Obs$Tratamiento)
- Obs$Tratamiento
- 
- #Grafica----
- 
- #Boxplot de los datos
- 
-boxplot(Obs$IE ~ Obs$Tratamiento,
-xlab = "Factor = Fertilizante", 
-ylab = "Indice (IE)",
-col = "blue",
-main = "Unidad experimental")
+   
+   
+## Semana 3 clase 4 Metodos Estadisticos 20/08/26
+# Conocer la varianza de cada grupo
 
-#Conocer la varianza de cada grupo
+df_ctrl <- subset(Obs, Tratamiento  == "Ctrl")
+df_fert <- subset(Obs, Tratamiento = "Ctrl")
+df_fert <-subset(Obs, Tratamiento == "Fert")
 
-df_ctrl <- subset(Obs, Tratamiento == "Ctrl")
-df_ctrl <- subset(Obs, Tratamiento != "Ctrl")
-df_fert <- subset(Obs, Tratamiento == "Fert")
-
-var(df_ctrl$IE
-)
+var(df_ctrl$IE)
 var(df_fert$IE)
 
-mean(df_ctrl$IE
-)
-mean(df_fert$IE
-)
+mean(df_ctrl$IE)
+mean(df_fert$IE)
 
 #La varianza del grupo fertilizado es 3 veces mayor que la
 #Varianza del grupo control
-#Preguta
-#¿Provienen de una distribucion normal ambos grupos?
+#Pregunta
+#¿Serán las varianzas iguales o diferentes estadisticamente?
 shapiro.test(df_ctrl$IE)
-#Grupo ctrl proviene de una distribucion normal
 shapiro.test(df_fert$IE)
-# Grupo fert sigue una distribucion normal
 
-# ¿Seran las varianzas iguales o diferentes estadisticamente?
+
+#¿Provienen de una distribución normal ambos grupos?
+shapiro.test(df_ctrl$IE)
+#Grupo ctrl proviene de una distribución normal
+shapiro.test(df_fert$IE)
+#Grupo fert sigue una distribución normal
+
+#¿Serán las varianzas iguales o diferentes estadisticamente?
 
 var.test(df_ctrl$IE, df_fert$IE)
-# Las varianzas de ambos grupos son iguales
+#Las varianzas de ambos grupos son iguales
 
 #Existen diferencias entre los tratamientos
 
 t.test(df_ctrl$IE, df_fert$IE, var.equal = TRUE)
 
-# Si la pregunta es que el Fert es mayor que Ctrl
+#Si la pregunta es que el Fert es mayor que Ctrl
 t.test(df_ctrl$IE, df_fert$IE, var.equal = T,
-       alternative = "greater")
-   
-   
-## Semana 3 clase 4 Metodos Estadisticos 20/08/26
-
-
-
-
-
-hhjsk
-
-
-
-
-
+         alternative = "greater")
+         
+         
+#Clase Metodos Estadisticos 27/08/26
+## Gastos Totales 
+  
+   300 + 240 + 1527 + 400 + 1500 + 1833  
+## [1] 5800 
+   5800 
+## [1] 5800 
+ celular <- 300 
+ celular 
+## [1] 300 
+  300 
+## [1] 300 
+  transporte <- 240 
+   transporte 
+## [1] 240 
+   240 
+## [1] 240 
+     comestibles <- 1527 
+     comestibles 
+## [1] 1527 
+     1527 
+## [1] 1527 
+      gimnasio <- 400 
+      gimnasio 
+## [1] 400 
+       400 
+## [1] 400 
+         alquiler <- 1500 
+         alquiler 
+## [1] 1500 
+        1500 
+## [1] 1500 
+           otros <- 1833 
+           otros 
+## [1] 1833 
+           1833 
+## [1] 1833 
+             # Gastos Totales 
+            300+ 240 + 1527 + 400 + 1500 + 1833 
+## [1] 5800 
+           5800 
+## [1] 5800 
+             #Gastos durante 5 meses 
+             5800* 5 
+## [1] 29000 
+           29000 
+## [1] 29000 
+           #Gastos durante 10 meses 
+            5800* 10 
+## [1] 58000 
+           58000 
+## [1] 58000 
+            gastos <- c(celular, transporte, comestibles, gimnasio, 
+alquiler, otros) 
+            barplot(gastos)
+            
+            
 
 #Clase Metodos Estadisticos 09/09/26
 
 +Realize tarea de examen parcial
-
-
+#costal <- c(87.7, 80.01, 77.28, 78.76, 81.52, 74.2, 80.71, 79.5, 77.87, 
+81.94, 
+         #   80.7, 82.32, 75.78, 80.19, 83.91, 79.4, 77.52, 77.62, 81.4, 
+74.89, 
+          #  82.95, 73.59, 77.92, 77.18, 79.83, 81.23, 79.28, 78.44, 
+79.01, 
+           # 80.47, 76.23, 78.89, 77.14, 69.94, 78.54, 79.7, 82.45, 
+77.29, 
+            #75.52, 77.21, 75.99, 81.94, 80.41, 77.7) 
+ 
+#¿Que representa  H0 y H1.? 
+ # H0: Los costales pesan, en promedio 80kg. 
+  #H1: Los costales pesan, en promedio menos de 80kg. 
+   
+  #¿Porque corresponde utilizar una prueba de una cola? 
+  ##orque se utiliza una prueba unilateral de cola izquierda, porque la 
+pregunta de investigación establece 
+  #explícitamente que se desea determinar si la media es menor que 80 kg   
+   
+  #mean(87.7, 80.01, 77.28, 78.76, 81.52, 74.2, 80.71, 79.5, 77.87, 
+81.94, 
+   #    80.7, 82.32, 75.78, 80.19, 83.91, 79.4, 77.52, 77.62, 81.4, 
+74.89, 
+    #   82.95, 73.59, 77.92, 77.18, 79.83, 81.23, 79.28, 78.44, 79.01, 
+     #  80.47, 76.23, 78.89, 77.14, 69.94, 78.54, 79.7, 82.45, 77.29, 
+     #  75.52, 77.21, 75.99, 81.94, 80.41, 77.7) 
+   
+#Media: 87.7 
+ 
+#sd(costal) 
+ 
+#Desviacion Estandar: 3.056023 
+ 
+#t.test(costal, mu = 80, alternative = "less") 
+#Estadistico t= -2.3644 
+#grados de libertad= 43 
+#p-value= 0.01132 
+#media observada= 78.91068 
+ 
+#p <0,05 Se rechaza Ho y se acepta H1 porque el valor de p es menor a 
+0.05. 
+ 
+#Conclui que existe evidencia suficiente para afirmar que el peso 
+promedio de los costales es menor a 80 kg.
 
 
 #Clase Metodos Estadisticos 17/09/26}
@@ -298,21 +372,8 @@ cor(x4, y4)
 #ingresar datos
 
 
-
-
-
 #Clase Metodos Estadisticos 07/10/26
 Ejercicio de regresion clase
-
-
-
-
-
-
-
-
-
-
 
 
 #Clase Metodos Estadisticos 08/10/26
@@ -412,8 +473,6 @@ data.frame(
   1:5,
   x = x,
   Y_estimada = Y_estimada)
-  
-  
   
   
 #Clase Metodos Estadisticos 29/10/2026
